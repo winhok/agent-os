@@ -1,10 +1,27 @@
+<div align="center">
+
 # Agent OS
 
 **A self-hosted command layer for running Claude Code and Codex through Feishu (Lark).**
 
-Give a bot a goal in a Feishu thread. Agent OS keeps the CLI session tied to that thread, routes work between configured bot roles, and brings questions, plans, approvals, progress, and results back to Feishu. The work runs on your own machine in the project directory you configure.
+<p>
+  English | <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-[简体中文](README.zh-CN.md)
+<p>
+  <a href="https://github.com/winhok/agent-os/stargazers">
+    <img src="https://img.shields.io/github/stars/winhok/agent-os?style=flat-square&logo=github" alt="GitHub Stars">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="MIT License">
+  </a>
+  <img src="https://img.shields.io/badge/node-%3E%3D22.13-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 22.13">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+</p>
+
+</div>
+
+Give a bot a goal in a Feishu thread. Agent OS keeps the CLI session tied to that thread, routes work between configured bot roles, and brings questions, plans, approvals, progress, and results back to Feishu. The work runs on your own machine in the project directory you configure.
 
 ## What it does
 
@@ -15,6 +32,18 @@ Give a bot a goal in a Feishu thread. Agent OS keeps the CLI session tied to tha
 - **Product handoff:** Review a Feishu document or a local plan before implementation. With Feishu document delivery, comments can drive revisions to the same document.
 - **Scheduled work:** Create one-time, interval, or Cron tasks, then pause, resume, run, or delete them.
 - **Local state:** Session metadata, approvals, schedules, and run records stay on the host running Agent OS.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U["Feishu Thread"] --> O["Agent OS Orchestrator<br/>(Sessions · Approvals · Schedules)"]
+  O --> B["Bot Roles<br/>(ceo-assistant / product / developer)"]
+  B --> C["Claude Code & Codex CLI"]
+  C --> W["Local Workspace & SQLite State"]
+  C --> F["Feishu Progress / HITL Approval Cards & Lark Docs"]
+  F -.->|"Replies, comments & approvals"| O
+```
 
 ## Get started
 
@@ -210,3 +239,11 @@ Restoring old conversations also depends on the sessions stored by Claude Code o
 **Will a task finish automatically after a restart?** A restart does not imply completion. Check `/status`, the bot's replies, and the actual outputs before continuing in the original thread.
 
 **A task card has stopped updating.** Check `pnpm agent-os status` and `pnpm agent-os logs`. The task may have finished even if the result card failed to send. Check replies and outputs before retrying to avoid duplicate work.
+
+## ⭐ Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=winhok/agent-os&type=Date)](https://star-history.com/#winhok/agent-os&Date)
+
+## License
+
+[MIT](LICENSE)

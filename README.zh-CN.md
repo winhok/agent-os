@@ -1,6 +1,25 @@
+<div align="center">
+
 # Agent OS
 
-以飞书为操作界面、Claude Code / Codex 为执行引擎的个人生产系统指挥层。
+**以飞书为操作界面、Claude Code / Codex 为执行引擎的个人生产系统指挥层。**
+
+<p>
+  <a href="README.md">English</a> | 简体中文
+</p>
+
+<p>
+  <a href="https://github.com/winhok/agent-os/stargazers">
+    <img src="https://img.shields.io/github/stars/winhok/agent-os?style=flat-square&logo=github" alt="GitHub Stars">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="MIT License">
+  </a>
+  <img src="https://img.shields.io/badge/node-%3E%3D22.13-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js >= 22.13">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+</p>
+
+</div>
 
 在飞书话题中提出目标，由不同角色的机器人（bot）完成需求澄清、产品方案、开发与结果汇总。你可以在同一话题中持续沟通，通过卡片回答问题、确认方案，也可以安排定时任务。任务执行在你自己的机器与项目目录中进行。
 
@@ -13,6 +32,18 @@
 - **方案确认**：支持飞书文档与本地方案两种交付方式，可通过飞书文档评论提出修改意见。
 - **定时执行**：支持一次性、间隔和 Cron 任务，提供暂停、恢复、立即执行与运行记录。
 - **本地保存**：会话记录、审批和定时计划保存在运行机器上。
+
+## 工作流架构
+
+```mermaid
+flowchart LR
+  U["飞书话题"] --> O["Agent OS 指挥层<br/>(会话 · 审批 · 定时任务)"]
+  O --> B["Bot 角色<br/>(ceo-assistant / product / developer)"]
+  B --> C["Claude Code & Codex CLI"]
+  C --> W["本地工作目录 & SQLite 状态"]
+  C --> F["飞书进度 / 审批卡片 & 飞书文档"]
+  F -.->|"回复、文档评论与审批确认"| O
+```
 
 ## 快速开始
 
@@ -221,3 +252,11 @@ Agent OS 启动的 Claude Code / Codex 会跳过自身的逐次权限确认，�
 **任务卡片一直没有更新？**
 
 用 `pnpm agent-os status` 查看进程状态，再用 `pnpm agent-os logs` 查看日志。任务可能已完成，但结果卡片发送失败；重新执行前先检查回复和产物，避免重复操作。
+
+## ⭐ Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=winhok/agent-os&type=Date)](https://star-history.com/#winhok/agent-os&Date)
+
+## 开源协议
+
+[MIT](LICENSE)

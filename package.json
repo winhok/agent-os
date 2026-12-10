@@ -2,7 +2,7 @@
   "name": "agent-os",
   "version": "0.1.0",
   "type": "module",
-  "description": "",
+  "description": "Self-hosted multi-agent command layer for running Claude Code and Codex through Feishu (Lark).",
   "main": "index.js",
   "scripts": {
     "dev": "pnpm start",
@@ -25,7 +25,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "packageManager": "pnpm@12.11.2",
   "dependencies": {
     "@larksuiteoapi/node-sdk": "^1.75.0",
