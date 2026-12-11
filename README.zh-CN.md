@@ -9,6 +9,9 @@
 </p>
 
 <p>
+  <a href="https://github.com/winhok/agent-os/actions/workflows/ci.yml">
+    <img src="https://github.com/winhok/agent-os/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
   <a href="https://github.com/winhok/agent-os/stargazers">
     <img src="https://img.shields.io/github/stars/winhok/agent-os?style=flat-square&logo=github" alt="GitHub Stars">
   </a>
@@ -22,6 +25,10 @@
 </div>
 
 在飞书话题中提出目标，由不同角色的机器人（bot）完成需求澄清、产品方案、开发与结果汇总。你可以在同一话题中持续沟通，通过卡片回答问题、确认方案，也可以安排定时任务。任务执行在你自己的机器与项目目录中进行。
+
+[![Agent OS 的任务派发、审批与同会话续接演示](https://winhok.xyz/videos/agent-os-demo-poster.jpg)](https://winhok.xyz/zh/projects/agent-os)
+
+[观看 84 秒演示](https://winhok.xyz/videos/agent-os-demo.mp4) · 从飞书话题派发任务，经人工审批后在同一个 Claude Code 会话续接。
 
 ## 核心能力
 
@@ -40,7 +47,7 @@ flowchart LR
   U["飞书话题"] --> O["Agent OS 指挥层<br/>(会话 · 审批 · 定时任务)"]
   O --> B["Bot 角色<br/>(ceo-assistant / product / developer)"]
   B --> C["Claude Code & Codex CLI"]
-  C --> W["本地工作目录 & SQLite 状态"]
+  C --> W["本地工作目录 & JSON 状态"]
   C --> F["飞书进度 / 审批卡片 & 飞书文档"]
   F -.->|"回复、文档评论与审批确认"| O
 ```
@@ -50,7 +57,7 @@ flowchart LR
 ### 1. 准备环境
 
 - Node.js **22.13+（22.x）或 24+**。
-- pnpm，版本以 `package.json` 的 `packageManager` 为准，当前为 **12.6.0**。
+- pnpm，版本以 `package.json` 的 `packageManager` 为准。
 - 至少一个已安装、完成认证且能在目标目录运行的 CLI：`claude` 或 `codex`。
 - 飞书自建应用及机器人能力；每个启用的 bot 对应自己的应用凭证。
 - 使用示例产品交付流程时，需要另行准备配置中声明的 Skills，以及飞书文档操作所需的 `lark-cli` 和用户授权。配置 Skills 名称不会自动安装它们。
