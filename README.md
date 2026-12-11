@@ -9,6 +9,9 @@
 </p>
 
 <p>
+  <a href="https://github.com/winhok/agent-os/actions/workflows/ci.yml">
+    <img src="https://github.com/winhok/agent-os/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
   <a href="https://github.com/winhok/agent-os/stargazers">
     <img src="https://img.shields.io/github/stars/winhok/agent-os?style=flat-square&logo=github" alt="GitHub Stars">
   </a>
@@ -22,6 +25,10 @@
 </div>
 
 Give a bot a goal in a Feishu thread. Agent OS keeps the CLI session tied to that thread, routes work between configured bot roles, and brings questions, plans, approvals, progress, and results back to Feishu. The work runs on your own machine in the project directory you configure.
+
+[![Agent OS dispatch, approval, and session continuation demo](https://winhok.xyz/videos/agent-os-demo-poster.jpg)](https://winhok.xyz/projects/agent-os)
+
+[Watch the 84-second demo](https://winhok.xyz/videos/agent-os-demo.mp4) · From a Feishu thread to a task handoff, human approval, and resuming the same Claude Code session.
 
 ## What it does
 
@@ -40,16 +47,20 @@ flowchart LR
   U["Feishu Thread"] --> O["Agent OS Orchestrator<br/>(Sessions · Approvals · Schedules)"]
   O --> B["Bot Roles<br/>(ceo-assistant / product / developer)"]
   B --> C["Claude Code & Codex CLI"]
-  C --> W["Local Workspace & SQLite State"]
+  C --> W["Local Workspace & JSON State"]
   C --> F["Feishu Progress / HITL Approval Cards & Lark Docs"]
   F -.->|"Replies, comments & approvals"| O
 ```
+
+### Extending ChatOps to another transport
+
+Feishu events, cards, and attachments are handled in [`src/im/`](src/im/). The session lifecycle, approval state machine, and task dispatch live in [`src/core/`](src/core/) and [`src/app/`](src/app/), outside the Feishu transport. Slack or Discord support would require a new adapter for user and thread identity, messages and attachments, approval callbacks, and replies, plus startup wiring. Feishu is the only IM transport shipped today.
 
 ## Get started
 
 ### Prerequisites
 
-- Node.js 22.13+ (22.x) or 24+ and pnpm (use the version in [`package.json`](package.json), currently 12.6.0).
+- Node.js 22.13+ (22.x) or 24+ and pnpm (use the version in [`package.json`](package.json)).
 - At least one installed and authenticated CLI, `claude` or `codex`, that can run in the target project directory.
 - A Feishu custom app with bot capability for each enabled bot. You need its App ID and App Secret.
 - For the example product delivery workflow: install the Skills named in the bot configuration separately. Feishu document delivery also requires `lark-cli` and the appropriate user authorization. Listing a Skill in the configuration does not install it.
